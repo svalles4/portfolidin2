@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portafoli · Mòdul 11. Liderar el canvi · Sandra Vallès</title>
+<meta name="description" content="Portafoli del mòdul de lideratge del canvi del curs de formació inicial per a l'exercici de la funció directiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B1710;--muted:#6A4A3E;--panel:rgba(255,251,246,.9);--line:rgba(43,23,16,.14);
+  --yellow:#FFD23F;--coral:#E8553D;--nav:rgba(255,244,234,.78);
+  --bg:linear-gradient(165deg,#FF8E6E 0%,#FFB48C 48%,#FFDDBF 100%);
+  --disp:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#FBEFE6;--muted:#D9B9A8;--panel:rgba(44,24,28,.9);--line:rgba(251,239,230,.16);--nav:rgba(36,18,24,.8);
+  --bg:linear-gradient(165deg,#5C2433 0%,#7A3A3A 50%,#9A5B45 100%)}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--ink);font:400 1.0625rem/1.7 var(--body);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* fixed nav with breadcrumb */
+.top{position:fixed;inset:0 0 auto 0;z-index:10;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:calc(.7rem + env(safe-area-inset-top,0px)) 1.25rem .7rem}
+.top div{max-width:60rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;font:500 .92rem var(--body)}
+.crumb{color:var(--muted)}.crumb a{text-decoration:none;border-bottom:1px solid currentColor}.crumb a:hover,.crumb a:focus-visible{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
+.top nav{display:flex;gap:1.1rem}
+.top nav a{text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a:focus-visible{border-color:var(--ink)}
+@media (max-width:560px){.crumb .hide{display:none}.top nav{gap:.8rem}}
+
+main{max-width:60rem;margin:0 auto;padding:0 1.25rem 4rem}
+.hero{padding:9rem 0 4rem}
+.hero p.tag{display:inline-block;margin:0 0 1.2rem;background:var(--yellow);color:#2B1710;font:600 .95rem var(--body);padding:.3rem .8rem;border-radius:999px;transform:rotate(-2deg)}
+h1{font:700 clamp(2.6rem,8vw,5.2rem)/1 var(--disp);letter-spacing:-.03em;margin:0 0 1.2rem;max-width:16ch}
+.hero .sub{font:400 1.2rem/1.5 var(--body);max-width:34rem;margin:0}
+.hero .sub strong{font-weight:600}
+
+section{margin:0 0 3rem;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(1.4rem,4vw,3rem);
+  box-shadow:0 30px 60px -30px rgba(43,23,16,.45)}
+h2{font:700 clamp(1.8rem,4vw,2.5rem)/1.1 var(--disp);letter-spacing:-.02em;margin:0 0 1.5rem}
+h3{font:700 1.25rem/1.3 var(--disp);margin:2rem 0 .6rem}
+p{margin:0 0 1rem;max-width:42rem}
+ul.plain{padding-left:1.2rem;margin:0 0 1rem;max-width:42rem}ul.plain li{margin-bottom:.5rem}
+mark{background:var(--yellow);color:#2B1710;padding:.05rem .35rem;border-radius:4px;outline:1px dashed rgba(43,23,16,.5)}
+
+/* personal snapshot and measurable goal */
+.snapshot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.snapshot{background:#FFFDF9;color:#2B1710;border:1px solid rgba(43,23,16,.12);border-radius:16px;padding:1.1rem 1.2rem}
+.snapshot h4{font:700 1rem/1.3 var(--disp);margin:0 0 .55rem}
+.snapshot ul{margin:0;padding-left:1.15rem}
+.snapshot li{margin:.3rem 0}
+.goal{background:#FFF3C2;color:#2B1710;border:1px solid rgba(43,23,16,.12);border-left:6px solid #E8553D;border-radius:18px;padding:1.25rem 1.4rem;margin:1.2rem 0}
+.goal .eyebrow{display:block;text-transform:uppercase;letter-spacing:.09em;font:700 .78rem var(--body);color:#9B3F2E;margin-bottom:.45rem}
+.goal p{margin:0;max-width:48rem}
+.goal strong{color:#2B1710}
+
+
+/* timeline */
+.tl{list-style:none;margin:0 0 1.2rem;padding:0 0 0 1.6rem;border-left:3px solid var(--ink);max-width:42rem}
+.tl li{position:relative;padding:0 0 1.2rem}
+.tl li::before{content:"";position:absolute;left:-2.15rem;top:.4rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+.tl b{display:block;font:700 1.15rem var(--disp)}
+.tl span{color:var(--muted)}
+
+/* tilted technique cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1.4rem;margin:1.5rem 0 1rem;padding:.5rem}
+.card{margin:0;background:#FFFDF9;color:#2B1710;border-radius:18px;padding:1.2rem 1.3rem 1.3rem;border:1px solid rgba(43,23,16,.12);
+  box-shadow:0 18px 30px -14px rgba(43,23,16,.5);transform:rotate(var(--r,0deg));transition:transform .3s ease,box-shadow .3s ease}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-4px);box-shadow:0 26px 40px -16px rgba(43,23,16,.55)}
+.card .t{display:inline-block;background:var(--yellow);font:700 .9rem var(--disp);padding:.15rem .6rem;border-radius:6px;margin-bottom:.4rem}
+.card small{display:block;color:#6A4A3E;font:500 .88rem var(--body);margin-bottom:.6rem}
+.card q{display:block;font:500 1.05rem/1.5 var(--body);quotes:"«" "»"}
+.note{color:var(--muted)}
+
+/* links */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.links a{display:block;height:100%;text-decoration:none;background:#FFFDF9;color:#2B1710;border:1px solid rgba(43,23,16,.14);border-radius:16px;padding:1rem 1.1rem;
+  font:700 1.05rem/1.3 var(--disp);transition:background .2s,transform .2s}
+.links a:hover,.links a:focus-visible{background:var(--yellow);transform:translateY(-3px)}
+.links small{display:block;font:400 .9rem var(--body);color:#6A4A3E;margin-top:.25rem}
+
+/* reveal on scroll (only when JS runs and motion is allowed) */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card{transition:none}html{scroll-behavior:auto}}
+@media (max-width:560px){.hero{padding-top:7rem}.card{transform:rotate(calc(var(--r,0deg)/2))}}
+
+/* module 9 additions */
+.card .txt{margin:0;font:500 1.02rem/1.5 var(--body);max-width:none}
+ol.flow{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:.9rem 0 0;counter-reset:s}
+ol.flow li{counter-increment:s;background:#FFF3C2;border:1px solid rgba(43,23,16,.14);border-radius:12px;padding:.35rem .7rem;font:600 .9rem var(--body)}
+ol.flow li::before{content:counter(s) ". ";color:#9B3F2E;font-weight:700}
+.sub-h{font:600 1rem var(--body);color:var(--muted);margin:0 0 .6rem}
+
+/* module 10 additions */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0 1rem;max-width:44rem}
+.matrix .q{background:#FFFDF9;color:#2B1710;border:1px solid rgba(43,23,16,.14);border-radius:16px;padding:.9rem 1.1rem}
+.matrix .q h4{font:700 1rem var(--disp);margin:0 0 .1rem}
+.matrix .q small{display:block;font:500 .85rem var(--body);color:#6A4A3E;margin-bottom:.4rem}
+.matrix .q ul{margin:0;padding-left:1.1rem;font:400 .92rem/1.45 var(--body)}
+.matrix .q.a{border-top:6px solid #E8553D}.matrix .q.b{border-top:6px solid #FFD23F}.matrix .q.c{border-top:6px solid #7B9ACC}.matrix .q.d{border-top:6px solid #B9AFA6}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
+.tri div{background:#FFFDF9;color:#2B1710;border:1px solid rgba(43,23,16,.14);border-radius:16px;padding:1rem 1.1rem}
+.tri h4{margin:0 0 .3rem;font:700 1.05rem var(--disp)}
+.tri p{margin:0;font:400 .95rem/1.5 var(--body)}
+.tri .bl{border-top:6px solid #3F7FD1}.tri .yl{border-top:6px solid #FFD23F}.tri .gr{border-top:6px solid #4CA66A}
+ul.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:.6rem 0 1rem}
+ul.chips li{margin:0;background:#FFF3C2;color:#2B1710;border:1px solid rgba(43,23,16,.14);border-radius:999px;padding:.25rem .8rem;font:600 .9rem var(--body)}
+@media (max-width:560px){.matrix{grid-template-columns:1fr}}
+.cita{margin:1.2rem 0;padding:.9rem 1.2rem;background:#FFF3C2;color:#2B1710;border-left:6px solid #E8553D;border-radius:2px 14px 14px 2px;max-width:34rem}
+.cita p{margin:0;font:600 1.2rem/1.4 var(--disp)}
+.cita footer{font:400 .88rem/1.4 var(--body);margin-top:.4rem;color:#6A4A3E}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="top"><div>
+  <span class="crumb"><a href="index.html">Portafoli</a> <span class="hide">/ Mòdul 11</span> / <b id="here">Inici</b></span>
+  <nav aria-label="Seccions"><a href="#contingut">Contingut</a><a href="#tancament">Tiquet de tancament</a><a href="#materials">Materials</a></nav>
+</div></header>
+
+<main>
+<div class="hero" data-sec="Inici">
+  <p class="tag">Portafoli DIN2 · Formació inicial per a l'exercici de la funció directiva</p>
+  <h1>Mòdul 11. Liderar el canvi</h1>
+  <p class="sub"><strong>Sandra Vallès</strong> · Cap d'estudis</p>
+</div>
+
+<section id="contingut" data-sec="Contingut" class="rv">
+<h2>Contingut del mòdul</h2>
+
+<h3>Sessions 1 i 2. Liderar la innovació, els equips i les persones en el canvi</h3>
+<p>La planificació estratègica és el motor de la transformació educativa d'un centre. Els indicadors de progrés s'avaluen a quatre anys vista, amb un valor inicial i un valor objectiu.</p>
+<p><strong>Lideratge distribuït.</strong> Les estratègies es reparteixen entre docents amb capacitat de lideratge, com una tela d'aranya. Els responsables dels objectius han de ser membres dels equips docents, no només de l'equip directiu, perquè sense un claustre implicat el centre no es pot transformar.</p>
+<p><strong>Catalitzadors del canvi.</strong> El professorat se sent influenciat pels líders d'opinió: quatre o cinc líders ben connectats poden arribar a xarxes de centenars de persones (Daly, 2010) i ajuden que el canvi arribi al punt d'inflexió on s'escampa (Gladwell, 2000). Consell: donar oportunitats a tothom, amb una mirada polièdrica.</p>
+
+<p>La transformació educativa necessita recorregut: és a mitjà termini, a partir de quatre anys, i implica fer cultura de centre.</p>
+<p><strong>Lectura 3, de Francisco Longo.</strong> La lectura m'ha fet replantejar el meu paper com a futur directiu en un institut de secundària, una etapa sovint marcada per la separació entre els àmbits o departaments i l'aïllament docent. Entendre que el lideratge es multiplica quan es reparteix és clau per superar la gestió purament jeràrquica i burocràtica. A diferència de la simple delegació de tasques, transferir lideratge implica cedir protagonisme real al professorat davant reptes complexos i arriscats, convertint-lo en propietari dels projectes d'innovació. Per fer-ho possible, em comprometo a potenciar el meu Potencial de Transferència de Lideratge (PTL), actuant com un activador de talents i trencant les fronteres entre departaments amb equips transversals. Finalment, una de les meves tasques principals serà acompanyar i dialogar amb freqüència, per crear la confiança mútua necessària perquè el projecte del centre sigui viu, compartit i sostenible.</p>
+
+<h3>Sessions 3 i 4. Liderar les persones en el canvi (2a part)</h3>
+<p><strong>Gestió emocional:</strong> reconèixer, regular i gestionar les pròpies emocions i les dels altres. Els valors orienten les decisions, la personalitat condiciona com ens relacionem i comuniquem, i l'estil de lideratge determina com influïm i mobilitzem les persones.</p>
+<p><strong>L'anàlisi DISC</strong> ajuda a identificar perfils conductuals i motivacions, fortaleses i debilitats, a comunicar amb cada perfil i a formar equips complementaris. Els temperamentals destaquen per la iniciativa; els dinàmics, per la creativitat i la comunicació.</p>
+<p><strong>El model de Kotter,</strong> en vuit passos, que vaig aplicar en un pla d'acció:</p>
+<ul class="chips"><li>Establir una necessitat</li><li>Formar un equip</li><li>Crear una visió</li><li>Comunicar-la</li><li>Eliminar obstacles</li><li>Triomfs a curt termini</li><li>Mantenir la inèrcia</li><li>Institucionalitzar el canvi</li></ul>
+<p>El meu pla proposa convertir el material de ràdio del centre en una aula de ràdio i un projecte educatiu sostenible que fomenti l'ús del català, amb un equip impulsor de docents.</p>
+</section>
+
+<section id="tancament" data-sec="Tiquet de tancament" class="rv">
+<h2>Tiquet de tancament</h2>
+
+<h3>Com comunico: el que m'emporto</h3>
+<p>Al llarg del curs he rebut un feedback molt positiu de les formadores i dels companys: m'han destacat les reflexions i que comunico amb claredat i calma. Al tiquet d'entrada pensava que transmetia inseguretat. Ara veig que això es percep menys del que jo creia, i que la preparació és el que més m'ajuda.</p>
+
+<h3>El meu marge de millora</h3>
+<p>Aquest feedback no canvia el que sento: necessito guanyar seguretat i estructurar millor el discurs. El curs m'ha donat eines concretes per fer-ho: un guió breu abans de les converses difícils, les tècniques assertives i els cinc passos d'una bona conversa (preparar, escoltar, comunicar amb claredat, acordar i decidir).</p>
+
+<h3>La gestió del temps, aliada de la comunicació</h3>
+<p>Preparar bé un missatge requereix temps. Amb la matriu d'Eisenhower he vist que sis de les nou tasques que vaig analitzar no són ni urgents ni importants. Vull alliberar aquest temps i reservar-lo per preparar les converses i decisions importants, que és justament el que necessito per comunicar amb més seguretat.</p>
+
+<blockquote class="cita"><p>«Totes tenen en comú la necessitat de construir confiança.»</p><footer>Mireia Tintoré, parlant de les maneres de distribuir el lideratge · conferència a la UIC</footer></blockquote>
+<p>Hi ha moltes maneres de distribuir el lideratge, però totes necessiten confiança. Per això he de saber comunicar amb seguretat la visió i la confiança que diposito en l'equip, que és justament on vull créixer.</p>
+
+<h3>Els meus compromisos</h3>
+<ul class="plain">
+  <li>Reservar un bloc de temps abans de cada conversa o reunió important per preparar-ne l'estructura.</li>
+  <li>Demanar feedback a una persona de confiança de l'equip directiu després de les converses complicades.</li>
+  <li>Reduir les tasques que no aporten valor i delegar-ne el que sigui possible.</li>
+</ul>
+
+<div class="goal">
+  <span class="eyebrow">Idea clau</span>
+  <p><strong>Comunicar millor també és una qüestió de temps i de preparació.</strong> Si organitzo bé el meu temps, tindré marge per preparar el que vull dir.</p>
+</div>
+
+</section>
+<section id="materials" data-sec="Materials" class="rv">
+<h2>Materials</h2>
+<ul class="links">
+  <li><a href="https://drive.google.com/file/d/1xY2qP3AO4zd4BE2Fv0rcKVvwndeHL3pj/view" target="_blank" rel="noopener">Nuevas formas de liderazgo educativo: el liderazgo emocional<small>Lectura 1 · Arias i Baelo</small></a></li>
+  <li><a href="https://drive.google.com/file/d/17Ci5clspmAfZ-5PzWhttUHPOiu1ZYSmT/view" target="_blank" rel="noopener">Más liderazgo distribuido y menos liderazgo directivo<small>Lectura 2 · Maureira, Moforte i González</small></a></li>
+  <li><a href="https://drive.google.com/file/d/1AERScNotvSnGBvlm7ZgqqOVfn5DngKAL/view" target="_blank" rel="noopener">Liderazgo distribuido, un elemento crítico para promover la innovación<small>Lectura 3 · Francisco Longo</small></a></li>
+  <li><a href="https://drive.google.com/file/d/1SXkjSq9VmYgvFq5JAYrPBwVhIHEi4frP/view" target="_blank" rel="noopener">El lideratge de centre afecta el rendiment acadèmic de l'alumnat?<small>Lectura 4 · Choi i Gil</small></a></li>
+  <li><a href="https://docs.google.com/document/d/1tQkdwI05zWA9ZTuVN2CuLmhRNu1-MYfK/edit" target="_blank" rel="noopener">Impulsar millores en un centre educatiu<small>Activitat</small></a></li>
+  <li><a href="https://docs.google.com/document/d/1L9kxJpr0nVXKRXgMPoBDOZT7DNPWpEskfnluqcFilfY/edit" target="_blank" rel="noopener">Identifica els líders d'opinió<small>Activitat</small></a></li>
+  <li><a href="https://docs.google.com/document/d/14jGXrsaHdxMyzzLK6OiHbI-NCVMHLvay58g2O-z5uh0/edit" target="_blank" rel="noopener">L'equip davant el canvi<small>Activitat</small></a></li>
+  <li><a href="https://www.caixabank.com/ca/esfera/content/personalitat-i-lideratge-analisi-disc-en-la-gestio-dequips" target="_blank" rel="noopener">Personalitat i lideratge: anàlisi DISC en la gestió d'equips<small>Article · CaixaBank</small></a></li>
+  <li><a href="https://liderexponencial.es/metologia-disc-y-su-aplicacion-en-liderazgo/" target="_blank" rel="noopener">Metodologia DISC i la seva aplicació en el lideratge<small>Article · Líder Exponencial</small></a></li>
+  <li><a href="https://drive.google.com/file/d/1BtBkk0d7yI540xV-1_tUv9NYPVD7vRjv/view" target="_blank" rel="noopener">Test de personalitat True Color<small>Activitat de color</small></a></li>
+  <li><a href="https://drive.google.com/file/d/1ND6gchzNA_ETjDb4Tt1WbkeVxMdC4r_l/view" target="_blank" rel="noopener">La jornada<small>Dinàmica de fotografies de la meva jornada</small></a></li>
+  <li><a href="https://docs.google.com/document/d/1-1B2QwgBp7xvEp-nmmUF4rSQxUOj3LG-FuqifcVP-3s/edit" target="_blank" rel="noopener">Pla d'acció Kotter<small>Aula de ràdio · Tasca</small></a></li>
+</ul>
+</section>
+</main>
+
+<script>
+(function(){
+  var here=document.getElementById('here');
+  var secs=[].slice.call(document.querySelectorAll('[data-sec]'));
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
+  var reveal=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');reveal.unobserve(e.target)}})},{threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(e){reveal.observe(e)});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){here.textContent=e.target.getAttribute('data-sec')}})},{rootMargin:'-35% 0px -55% 0px'});
+  secs.forEach(function(s){spy.observe(s)});
+})();
+</script>
+</body>
+</html>
